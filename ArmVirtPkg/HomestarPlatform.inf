@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+[Defines]
+  INF_VERSION = 0x0001001B
+  BASE_NAME = HomestarPlatform
+  FILE_GUID = D539E54E-01B6-474F-ABFB-8274EA38553C
+  MODULE_TYPE = DXE_DRIVER
+  VERSION_STRING = 1.0
+  ENTRY_POINT = HomestarPlatformEntry
+[Sources]
+  HomestarPlatform.c
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  NonDiscoverableDeviceRegistrationLib
+  PcdLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+[Protocols]
+  gEfiSmbiosProtocolGuid
+  gEfiCpuArchProtocolGuid
+  gFdtClientProtocolGuid
+[FixedPcd]
+  gEfiMdeModulePkgTokenSpaceGuid.PcdFirmwareVersionString
+[Depex]
+  gEfiSmbiosProtocolGuid AND gEfiCpuArchProtocolGuid AND gFdtClientProtocolGuid
