@@ -74,6 +74,12 @@ ArmVirtGetMemoryMap (
   VirtualMemoryTable[Idx].Length         = FixedPcdGet32 (PcdFdSize);
   VirtualMemoryTable[Idx].Attributes     = ARM_MEMORY_REGION_ATTRIBUTE_WRITE_BACK;
 
+  // Reserved by coreboot, shared with the SC7180 display controller.
+  VirtualMemoryTable[++Idx].PhysicalBase = 0xB8000000;
+  VirtualMemoryTable[Idx].VirtualBase    = VirtualMemoryTable[Idx].PhysicalBase;
+  VirtualMemoryTable[Idx].Length         = 0x800000;
+  VirtualMemoryTable[Idx].Attributes     = ARM_MEMORY_REGION_ATTRIBUTE_UNCACHED_UNBUFFERED;
+
   // End of Table
   VirtualMemoryTable[++Idx].PhysicalBase = 0;
   VirtualMemoryTable[Idx].VirtualBase    = 0;
