@@ -69,9 +69,9 @@ ArmVirtGetMemoryMap (
   VirtualMemoryTable[Idx].Attributes     = ARM_MEMORY_REGION_ATTRIBUTE_DEVICE;
 
   // Map the FV region as normal executable memory
-  VirtualMemoryTable[++Idx].PhysicalBase = PcdGet64 (PcdFvBaseAddress);
+  VirtualMemoryTable[++Idx].PhysicalBase = PcdGet64 (PcdFdBaseAddress);
   VirtualMemoryTable[Idx].VirtualBase    = VirtualMemoryTable[Idx].PhysicalBase;
-  VirtualMemoryTable[Idx].Length         = FixedPcdGet32 (PcdFvSize);
+  VirtualMemoryTable[Idx].Length         = FixedPcdGet32 (PcdFdSize);
   VirtualMemoryTable[Idx].Attributes     = ARM_MEMORY_REGION_ATTRIBUTE_WRITE_BACK;
 
   // End of Table
