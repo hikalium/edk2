@@ -10,7 +10,15 @@
 
 #define GENI  0x00A88000U
 #define VIRT  0x09000000U
-#define UART  ((UINTN)PcdGet64 (PcdSerialRegisterBase))
+STATIC UINTN TraceUart (VOID)
+{
+  UINT64 Id;
+  UINTN Port = (UINTN)PcdGet64 (PcdSerialRegisterBase);
+  if (Port) { return Port; }
+  __asm__ volatile ("mrs %0, midr_el1" : "=r"(Id));
+  return ((Id >> 4) & 0xfff) == 0xd07 ? VIRT : GENI;
+}
+#define UART TraceUart ()
 #define STATUS     (GENI + 0x040)
 #define TX_LENGTH  (GENI + 0x270)
 #define TX_COMMAND (GENI + 0x600)

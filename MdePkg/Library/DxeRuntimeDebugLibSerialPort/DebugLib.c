@@ -72,7 +72,7 @@ DxeRuntimeDebugLibSerialPortConstructor (
 {
   EFI_STATUS  Status;
 
-  Status = SerialPortInitialize ();
+  Status = EFI_SUCCESS;
   if (EFI_ERROR (Status)) {
     return Status;
   }
