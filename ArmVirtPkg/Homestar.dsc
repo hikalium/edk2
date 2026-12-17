@@ -111,7 +111,7 @@
 
 [PcdsFixedAtBuild.common]
   gArmTokenSpaceGuid.PcdUefiShellDefaultBootEnable|TRUE
-  gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x8000000F
+  gEfiMdePkgTokenSpaceGuid.PcdDebugPrintErrorLevel|0x8000004F
 
   gArmPlatformTokenSpaceGuid.PcdCoreCount|1
 

@@ -249,48 +249,57 @@ DxeMain (
   //
   // Setup the default exception handlers
   //
+  DEBUG ((DEBUG_ERROR, "HS-start\n"));
   VectorInfoList = NULL;
   GuidHob        = GetNextGuidHob (&gEfiVectorHandoffInfoPpiGuid, HobStart);
   if (GuidHob != NULL) {
     VectorInfoList = (EFI_VECTOR_HANDOFF_INFO *)(GET_GUID_HOB_DATA (GuidHob));
   }
 
+  DEBUG ((DEBUG_ERROR, "HS-vectors\n"));
   Status = InitializeCpuExceptionHandlers (VectorInfoList);
   ASSERT_EFI_ERROR (Status);
 
   //
   // Setup Exception Stack
   //
+  DEBUG ((DEBUG_ERROR, "HS-stacks\n"));
   Status = InitializeSeparateExceptionStacks (NULL, NULL);
   ASSERT_EFI_ERROR (Status);
 
   //
   // Initialize Debug Agent to support source level debug in DXE phase
   //
+  DEBUG ((DEBUG_ERROR, "HS-agent\n"));
   InitializeDebugAgent (DEBUG_AGENT_INIT_DXE_CORE, HobStart, NULL);
 
   //
   // Initialize Memory Services
   //
+  DEBUG ((DEBUG_ERROR, "HS-memory\n"));
   CoreInitializeMemoryServices (&HobStart, &MemoryBaseAddress, &MemoryLength);
 
+  DEBUG ((DEBUG_ERROR, "HS-profile\n"));
   MemoryProfileInit (HobStart);
 
   //
   // Start the Handle Services.
   //
+  DEBUG ((DEBUG_ERROR, "HS-handles\n"));
   Status = CoreInitializeHandleServices ();
   ASSERT_EFI_ERROR (Status);
 
   //
   // Start the Image Services.
   //
+  DEBUG ((DEBUG_ERROR, "HS-images\n"));
   Status = CoreInitializeImageServices (HobStart);
   ASSERT_EFI_ERROR (Status);
 
   //
   // Initialize the Global Coherency Domain Services
   //
+  DEBUG ((DEBUG_ERROR, "HS-gcd\n"));
   Status = CoreInitializeGcdServices (&HobStart, MemoryBaseAddress, MemoryLength);
   ASSERT_EFI_ERROR (Status);
 
@@ -298,6 +307,7 @@ DxeMain (
   // Allocate the EFI System Table and EFI Runtime Service Table from EfiRuntimeServicesData
   // Use the templates to initialize the contents of the EFI System Table and EFI Runtime Services Table
   //
+  DEBUG ((DEBUG_ERROR, "HS-tables\n"));
   gDxeCoreST = AllocateRuntimeCopyPool (sizeof (EFI_SYSTEM_TABLE), &mEfiSystemTableTemplate);
   ASSERT (gDxeCoreST != NULL);
 
@@ -314,6 +324,7 @@ DxeMain (
   //
   // Call constructor for all libraries
   //
+  DEBUG ((DEBUG_ERROR, "HS-ctors\n"));
   ProcessLibraryConstructorList (gDxeCoreImageHandle, gDxeCoreST);
   PERF_CROSSMODULE_END ("PEI");
   PERF_CROSSMODULE_BEGIN ("DXE");
