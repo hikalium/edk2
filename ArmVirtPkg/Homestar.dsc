@@ -163,6 +163,10 @@
   gEfiMdePkgTokenSpaceGuid.PcdPlatformBootTimeOut|L"Timeout"|gEfiGlobalVariableGuid|0x0|5
 
 [PcdsDynamicDefault.common]
+  gEfiMdeModulePkgTokenSpaceGuid.PcdConOutColumn|120
+  gEfiMdeModulePkgTokenSpaceGuid.PcdConOutRow|28
+  gEfiMdeModulePkgTokenSpaceGuid.PcdSetupConOutColumn|120
+  gEfiMdeModulePkgTokenSpaceGuid.PcdSetupConOutRow|28
   gEfiMdeModulePkgTokenSpaceGuid.PcdBootDiscoveryPolicy|2
   gArmTokenSpaceGuid.PcdArmArchTimerSecIntrNum|0x0
   gArmTokenSpaceGuid.PcdArmArchTimerIntrNum|0x0

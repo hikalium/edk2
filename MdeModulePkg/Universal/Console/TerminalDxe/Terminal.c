@@ -115,6 +115,7 @@ TERMINAL_DEV  mTerminalDevTemplate = {
 TERMINAL_CONSOLE_MODE_DATA  mTerminalConsoleModeData[] = {
   { 80,  25 },
   { 80,  50 },
+  { 120, 28 },  // Homestar 2x text
   { 100, 31 },  //  800 x 600
   { 128, 40 },  // 1024 x 768
   { 160, 42 },  // 1280 x 800

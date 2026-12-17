@@ -8,6 +8,7 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 **/
 
 #include "GraphicsConsole.h"
+#include "HomestarText.h"
 
 //
 // Graphics Console Device Private Data template
@@ -504,6 +505,12 @@ GraphicsConsoleControllerDriverStart (
   //
   // Initialize the mode which GraphicsConsole supports.
   //
+  if ((HorizontalResolution == 1920) && (VerticalResolution == 1080)) {
+    HomestarScaleText (&Private->GraphicsOutput);
+    HorizontalResolution /= 2;
+    VerticalResolution /= 2;
+  }
+
   Status = InitializeGraphicsConsoleTextMode (
              HorizontalResolution,
              VerticalResolution,
