@@ -34,6 +34,8 @@ SPDX-License-Identifier: BSD-2-Clause-Patent
 #define UI_HII_DRIVER_LIST_SIZE  0x8
 
 #define FRONT_PAGE_KEY_CONTINUE  0x1000
+BOOLEAN gHsUpdateRequested = FALSE;
+#define FRONT_PAGE_KEY_UPDATE 0x1002
 #define FRONT_PAGE_KEY_RESET     0x1001
 #define FRONT_PAGE_KEY_DRIVER    0x2000
 
@@ -78,6 +80,7 @@ UiSupportLibCallbackHandler (
   )
 {
   if ((QuestionId != FRONT_PAGE_KEY_CONTINUE) &&
+      (QuestionId != FRONT_PAGE_KEY_UPDATE) &&
       (QuestionId != FRONT_PAGE_KEY_RESET))
   {
     return FALSE;
@@ -111,6 +114,10 @@ UiSupportLibCallbackHandler (
         *ActionRequest = EFI_BROWSER_ACTION_REQUEST_EXIT;
         break;
 
+      case FRONT_PAGE_KEY_UPDATE:
+        gHsUpdateRequested = TRUE;
+        *ActionRequest = EFI_BROWSER_ACTION_REQUEST_EXIT;
+        break;
       case FRONT_PAGE_KEY_RESET:
         //
         // Warm reset keeps in-memory requests (e.g. TPM PPI) across the reboot.
@@ -178,6 +185,9 @@ UiCreateResetMenu (
   IN VOID            *StartOpCodeHandle
   )
 {
+  HiiCreateActionOpCode (StartOpCodeHandle, FRONT_PAGE_KEY_UPDATE,
+    STRING_TOKEN (STR_HS_UPDATE), STRING_TOKEN (STR_HS_HELP), EFI_IFR_FLAG_CALLBACK, 0);
+  UiCreateEmptyLine (HiiHandle, StartOpCodeHandle);
   HiiCreateActionOpCode (
     StartOpCodeHandle,
     FRONT_PAGE_KEY_RESET,

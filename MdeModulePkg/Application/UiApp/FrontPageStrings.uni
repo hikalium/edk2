@@ -22,6 +22,8 @@
 #string STR_BOOT_DEFAULT_HELP          #language en-US  "Boot the Default Selection"
 #string STR_MISSING_STRING             #language en-US  "Missing String"
 #string STR_EMPTY_STRING               #language en-US  ""
+#string STR_HS_UPDATE #language en-US "USB File Update (SuzyQ)"
+#string STR_HS_HELP #language en-US "Receive a file over the AP serial port into EFI/BOOT on USB"
 #string STR_RESET_STRING               #language en-US  "Reboot"
 #string STR_RESET_STRING_HELP          #language en-US  "Reboot the device"
 #string STR_NULL_STRING                #language en-US  " "

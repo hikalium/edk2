@@ -1397,7 +1397,16 @@ UiEntry (
 
   InitializeFrontPage ();
 
-  CallFrontPage ();
+  extern BOOLEAN gHsUpdateRequested;
+  extern VOID HsUsbUpdate (VOID);
+  for (;;) {
+    gHsUpdateRequested = FALSE;
+    CallFrontPage ();
+    if (!gHsUpdateRequested) {
+      break;
+    }
+    HsUsbUpdate ();
+  }
 
   FreeFrontPage ();
 

@@ -22,6 +22,7 @@
 #
 
 [Sources]
+  UsbUpdate.c
   FrontPage.h
   String.h
   Ui.h
@@ -40,6 +41,7 @@
   MdeModulePkg/MdeModulePkg.dec
 
 [LibraryClasses]
+  SerialPortLib
   DevicePathLib
   BaseLib
   UefiRuntimeServicesTableLib
@@ -57,10 +59,12 @@
   UefiBootManagerLib
 
 [Guids]
+  gEfiFileInfoGuid
   gEfiIfrTianoGuid                              ## CONSUMES ## GUID (Extended IFR Guid Opcode)
   gEfiIfrFrontPageGuid                          ## CONSUMES ## GUID
 
 [Protocols]
+  gEfiSimpleFileSystemProtocolGuid
   gEfiSmbiosProtocolGuid                        ## CONSUMES
   gEfiHiiConfigAccessProtocolGuid               ## CONSUMES
   gEfiBatteryStatusProtocolGuid                 ## CONSUMES
